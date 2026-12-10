@@ -53,7 +53,7 @@ esptool reads the chip and refuses a file built for a different one.
 ## After flashing
 
 A freshly flashed board advertises as `CL-` and four hex digits, but lights nothing until it knows where its LEDs are.
-[Set it up](configure.md) on the install page or in a serial monitor, then open the CheerLights app, go to Wearable, and connect.
+[Set it up](configure.md) on the install page or in a serial monitor, then open the CheerLights app, go to Devices, tap Add a Bluetooth light, then Find a light, and tap the board.
 
 Flashing a newer release over an older one keeps the board's settings and its last brightness and effect.
 To start fresh, erase first with `python -m esptool --port COM4 erase-flash`.
