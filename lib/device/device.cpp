@@ -68,7 +68,7 @@ const Preset PRESETS[] = {
      false},
     {"c6-devkitc", "esp32c6", "Espressif ESP32-C6-DevKitC-1", pixels(8, 1, 0, ColorOrder::GRB, 64, 9), false},
     {"c6-zero", "esp32c6", "Waveshare ESP32-C6-Zero", pixels(8, 1, 0, ColorOrder::RGB, 64, 9), false},
-    {"h2-devkitm", "esp32h2", "Espressif ESP32-H2-DevKitM-1", pixels(8, 1, 0, ColorOrder::GRB, 64, 9), false},
+    {"h2-devkitm", "esp32h2", "ESP32-H2", pixels(8, 1, 0, ColorOrder::GRB, 64, 9), true},
     {"c5-devkitc", "esp32c5", "Espressif ESP32-C5-DevKitC-1", pixels(27, 1, 0, ColorOrder::GRB, 64, 28), false},
     {"atom-lite", "esp32", "M5Stack ATOM Lite", pixels(27, 1, 0, ColorOrder::GRB, 64, 39), false},
     {"atom-matrix", "esp32", "M5Stack ATOM Matrix, 5x5", pixels(27, 25, 5, ColorOrder::GRB, 20, 39), false},

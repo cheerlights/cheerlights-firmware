@@ -57,7 +57,7 @@ Changes wait until `save`.
 | `c5-devkitc` | ESP32-C5 | Espressif ESP32-C5-DevKitC-1 | 1 LED on GPIO 27 | GPIO 28 | no |
 | `c6-devkitc` | ESP32-C6 | Espressif ESP32-C6-DevKitC-1 | 1 LED on GPIO 8 | GPIO 9 | no |
 | `c6-zero` | ESP32-C6 | Waveshare ESP32-C6-Zero | 1 LED on GPIO 8, RGB | GPIO 9 | no |
-| `h2-devkitm` | ESP32-H2 | Espressif ESP32-H2-DevKitM-1 | 1 LED on GPIO 8 | GPIO 9 | no |
+| `h2-devkitm` | ESP32-H2 | Espressif ESP32-H2-DevKitM-1 (reported as ESP32-H2) | 1 LED on GPIO 8 | GPIO 9 | yes, with the ESP32-H2-DevKitM-1 "Super Mini" package |
 | `atom-lite` | ESP32 | M5Stack ATOM Lite | 1 LED on GPIO 27 | GPIO 39 | no |
 | `atom-matrix` | ESP32 | M5Stack ATOM Matrix | 25 LEDs on GPIO 27, rows of 5, cap 20 | GPIO 39 | no |
 | `tdisplay` | ESP32 | LilyGO T-Display | Its 1.14 inch screen, backlight cap 200 | GPIO 35, next animation; GPIO 0 shows the info card | yes |

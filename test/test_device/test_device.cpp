@@ -31,6 +31,7 @@ static void test_every_preset_runs_on_its_chip_and_names_are_unique() {
     const Preset& p = PRESETS[i];
     TEST_ASSERT_NULL_MESSAGE(problem(p.chip, p.settings), p.name);
     TEST_ASSERT_TRUE_MESSAGE(strlen(p.name) <= 16, p.name);
+    TEST_ASSERT_TRUE_MESSAGE(strlen(p.board) <= 40, p.name);  // a light sends its board name in up to 40 bytes
     TEST_ASSERT_EQUAL_PTR_MESSAGE(&p, findPreset(p.name), p.name);
   }
 }
