@@ -44,29 +44,8 @@ save
 Changes wait until `save`.
 `show` lists them next to the settings in use, and `cancel` drops them.
 
-| Preset | Chip | Board | Light | Button | Tested |
-|---|---|---|---|---|---|
-| `s3-matrix` | ESP32-S3 | Waveshare ESP32-S3-Matrix | 64 LEDs on GPIO 14, rows of 8, RGB, cap 16 | GPIO 0 | yes |
-| `s3-devkitc` | ESP32-S3 | Espressif ESP32-S3-DevKitC-1 v1.1 | 1 LED on GPIO 38 | GPIO 0 | no |
-| `s3-devkitc-v1.0` | ESP32-S3 | Espressif ESP32-S3-DevKitC-1 v1.0 | 1 LED on GPIO 48 | GPIO 0 | no |
-| `s3-zero` | ESP32-S3 | Waveshare ESP32-S3-Zero | 1 LED on GPIO 21, RGB | GPIO 0 | no |
-| `atoms3-lite` | ESP32-S3 | M5Stack AtomS3 Lite | 1 LED on GPIO 35 | GPIO 41 | no |
-| `c3-devkitm` | ESP32-C3 | Espressif ESP32-C3-DevKitM-1 | 1 LED on GPIO 8 | GPIO 9 | no |
-| `c3-zero` | ESP32-C3 | Waveshare ESP32-C3-Zero | 1 LED on GPIO 10, RGB | GPIO 9 | no |
-| `gledopto-c3` | ESP32-C3 | GLEDOPTO WLED ESP32 Mini, ESP32-C3 version | 50 LEDs on GPIO 10, RGB | GPIO 9 | no |
-| `c5-devkitc` | ESP32-C5 | Espressif ESP32-C5-DevKitC-1 | 1 LED on GPIO 27 | GPIO 28 | no |
-| `c6-devkitc` | ESP32-C6 | Espressif ESP32-C6-DevKitC-1 | 1 LED on GPIO 8 | GPIO 9 | no |
-| `c6-zero` | ESP32-C6 | Waveshare ESP32-C6-Zero | 1 LED on GPIO 8, RGB | GPIO 9 | no |
-| `h2-devkitm` | ESP32-H2 | Espressif ESP32-H2-DevKitM-1 (reported as ESP32-H2) | 1 LED on GPIO 8 | GPIO 9 | yes, with the ESP32-H2-DevKitM-1 "Super Mini" package |
-| `atom-lite` | ESP32 | M5Stack ATOM Lite | 1 LED on GPIO 27 | GPIO 39 | no |
-| `atom-matrix` | ESP32 | M5Stack ATOM Matrix | 25 LEDs on GPIO 27, rows of 5, cap 20 | GPIO 39 | no |
-| `tdisplay` | ESP32 | LilyGO T-Display | Its 1.14 inch screen, backlight cap 200 | GPIO 35, next animation; GPIO 0 shows the info card | yes |
-| `d1-mini-rgb1` | ESP8266 | Wemos D1 mini with the WS2812B RGB shield (the CheerOrb's) | 1 LED on GPIO 4 (D2), over Wi-Fi | none | no |
-| `d1-mini-rgb7` | ESP8266 | Wemos D1 mini with the LOLIN RGB LED shield | 7 LEDs on GPIO 2 (D4), over Wi-Fi | none | yes |
-
-Color order is GRB unless the table says RGB, and the brightness cap is 64 unless it says otherwise.
-"Tested" means run on the real board; the others come from the maker's schematic or documentation and have only been built.
-The ATOM Matrix cap of 20 follows M5Stack's advice for that board's LEDs.
+`boards` lists the presets for the board's chip.
+[Boards](boards.md) lists every preset, which boards have been tested, and what each one lights.
 
 ## Wire your own
 

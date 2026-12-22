@@ -73,6 +73,8 @@ const Preset PRESETS[] = {
     {"atom-lite", "esp32", "M5Stack ATOM Lite", pixels(27, 1, 0, ColorOrder::GRB, 64, 39), false},
     {"atom-matrix", "esp32", "M5Stack ATOM Matrix, 5x5", pixels(27, 25, 5, ColorOrder::GRB, 20, 39), false},
     {"tdisplay", "esp32", "LilyGO T-Display, 1.14 inch screen", screen(200, 35), true},
+    // Its own small NeoPixel. A strip on one of its two 5 V outputs, GPIO 21 or 22, is wired by hand with `pixels`.
+    {"sparkle-stick", "esp32", "Adafruit Sparkle Motion Stick", pixels(18, 1, 0, ColorOrder::GRB, 64, 0), true},
     // The ESP8266 has no Bluetooth, so its presets are Wi-Fi lights. A D1 mini has no LED of its own to color:
     // these are its two RGB LED shields, the single WS2812B the CheerOrb uses and LOLIN's seven.
     {"d1-mini-rgb1", "esp8266", "Wemos D1 mini, WS2812B RGB shield", wifi(pixels(4, 1, 0, ColorOrder::GRB, 64, -1)), false},

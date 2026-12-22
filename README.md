@@ -68,7 +68,7 @@ Some status lines between these are left out.
 
 - One image per chip, written at `0x0`, for the ESP32, ESP32-S3, C3, C5, C6, H2, and ESP8266.
 - Addressable LEDs (WS2812, SK6812, WS2811) as a strip or a grid of up to 512, a plain RGB LED on three pins, or the T-Display's 240 by 135 screen.
-- An install page that flashes the right file for the chip, then sets the board up: 17 presets, from Espressif DevKits to M5Stack ATOMs, Waveshare boards, the T-Display, and the Wemos D1 mini's RGB LED shields, or a guided search for the LED pin and color order.
+- An install page that flashes the right file for the chip, then sets the board up: 18 presets, from Espressif DevKits to M5Stack ATOMs, Waveshare boards, the Adafruit Sparkle Motion Stick, the T-Display, and the Wemos D1 mini's RGB LED shields, or a guided search for the LED pin and color order.
 - On Wi-Fi: the color over MQTT, up to eight saved networks joined strongest first, `_cheerlights._tcp` over mDNS, and a small HTTP API and page on the light ([Wi-Fi lights](docs/wifi.md)).
 - On Bluetooth, on every chip but the ESP8266: a documented GATT profile, so you can build your own light or app ([BLE profile](docs/ble-profile.md)).
 - Effects picked from the app or the light's page: Solid, Breathe, Sparkle, Ripple, and Rainbow on LEDs; Solid, Sparkle, Snow, and Leaves on the screen.
@@ -81,8 +81,8 @@ Some status lines between these are left out.
 
 ## Limits
 
-- Testing so far covers two boards, the Waveshare ESP32-S3-Matrix and the LilyGO T-Display, driven by the CheerLights app on Android 17 and by a Windows PC.
-  The other chips and presets have been built, not run.
+- Five boards have run the firmware with the CheerLights app on Android 17 or on Wi-Fi.
+  The other presets have been built, not run, and [Boards](docs/boards.md) lists which boards are in each group.
 - A light uses Wi-Fi or Bluetooth, not both at once.
   The ESP32-H2 has no Wi-Fi, so it is Bluetooth only.
 - Neither the HTTP API nor Bluetooth writes are authenticated, so anyone on the network or nearby can change what the light shows.
@@ -93,6 +93,7 @@ Some status lines between these are left out.
 ## Documentation
 
 - [How it fits together](docs/how-it-works.md): where the color comes from, and how the app finds and controls Wi-Fi and Bluetooth lights.
+- [Boards](docs/boards.md): the boards with a preset, which ones have been tested, and the chips any other board can use.
 - [Flash the firmware](docs/flash.md): the file for each chip, the browser flasher, esptool, and updating.
 - [Set up your board](docs/configure.md): presets, wiring your own LEDs, Wi-Fi, the console commands, and power.
 - [Wi-Fi lights](docs/wifi.md): how a light joins, mDNS, and the local HTTP API.

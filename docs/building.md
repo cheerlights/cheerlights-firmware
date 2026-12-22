@@ -77,7 +77,7 @@ The repository's Pages source must be set to GitHub Actions.
 
 ## Add a board
 
-Add a preset to `PRESETS` in `lib/device/device.cpp` with the board's LED pin, count, row width, color order, brightness cap, and button.
+Add a preset to `PRESETS` in `lib/device/device.cpp` with the board's LED pin, count, row width, color order, brightness cap, and button, and a row to [Boards](boards.md).
 The native tests check that every preset's pins are usable on its chip.
 Mark it tested only after running it on the real board.
 

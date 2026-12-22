@@ -36,6 +36,30 @@ static void test_every_preset_runs_on_its_chip_and_names_are_unique() {
   }
 }
 
+// The Sparkle Motion Stick's preset is its own NeoPixel; a strip on either of its 5 V outputs is set up by hand.
+static void test_the_sparkle_motion_stick_lights_its_own_pixel_and_takes_a_strip() {
+  const Preset* stick = findPreset("sparkle-stick");
+  TEST_ASSERT_NOT_NULL(stick);
+  TEST_ASSERT_EQUAL_STRING("esp32", stick->chip);
+  TEST_ASSERT_EQUAL(18, stick->settings.pixelPin);
+  TEST_ASSERT_EQUAL(1, stick->settings.count);
+  TEST_ASSERT_EQUAL(0, stick->settings.buttonPin);
+  TEST_ASSERT_EQUAL_STRING("Adafruit Sparkle Motion Stick", boardName(stick->settings, "esp32"));
+
+  char out[REPLY_SIZE];
+  for (int pin : {21, 22}) {
+    const Settings running = stick->settings;
+    Settings staged = running;
+    char command[32];
+    snprintf(command, sizeof(command), "pixels %d 60", pin);
+    handleCommand(command, "esp32", running, staged, out, sizeof(out));
+    TEST_ASSERT_EQUAL_MESSAGE(pin, staged.pixelPin, out);
+    TEST_ASSERT_EQUAL(60, staged.count);
+    TEST_ASSERT_NULL(problem("esp32", staged));
+    TEST_ASSERT_EQUAL_STRING("Custom", boardName(staged, "esp32"));
+  }
+}
+
 // The ESP8266 has no Bluetooth: its presets are Wi-Fi lights, and anything set up by hand ends up on Wi-Fi too.
 static void test_the_esp8266_is_wifi_only_with_its_own_pins() {
   for (int pin : {1, 3, 6, 7, 8, 9, 10, 11, 16, 17}) TEST_ASSERT_FALSE_MESSAGE(pinUsable("esp8266", pin, true), "blocked");
@@ -631,6 +655,7 @@ int main() {
   RUN_TEST(test_a_fresh_device_is_not_set_up_and_every_chip_has_presets);
   RUN_TEST(test_every_preset_runs_on_its_chip_and_names_are_unique);
   RUN_TEST(test_pins_for_flash_usb_and_the_console_are_refused);
+  RUN_TEST(test_the_sparkle_motion_stick_lights_its_own_pixel_and_takes_a_strip);
   RUN_TEST(test_the_esp8266_is_wifi_only_with_its_own_pins);
   RUN_TEST(test_layout_of_a_strip_a_grid_and_a_serpentine_grid);
   RUN_TEST(test_stale_markers_are_grid_corners_and_strip_ends);

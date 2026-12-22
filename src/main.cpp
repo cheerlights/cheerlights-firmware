@@ -24,8 +24,8 @@
 
 namespace cheerlights {
 
-const char FW_TEXT[] = "0.10.0";
-static_assert(FW_MAJOR == 0 && FW_MINOR == 10 && FW_PATCH == 0, "FW_TEXT matches the version");
+const char FW_TEXT[] = "0.11.0";
+static_assert(FW_MAJOR == 0 && FW_MINOR == 11 && FW_PATCH == 0, "FW_TEXT matches the version");
 
 Settings settings;
 Scene scene{};
