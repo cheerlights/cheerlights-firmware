@@ -158,6 +158,40 @@ ServerCallbacks serverCallbacks;
 NimBLECharacteristic* lightCharacteristic = nullptr;
 NimBLECharacteristic* textCharacteristic = nullptr;
 
+// The host stops advertising when a phone connects, but in NimBLE-Arduino 2.5.2 it tells the
+// server about the connection only after reading the phone's version and features. A link that
+// drops before then (a phone at the edge of range) ends with no connect and no disconnect event,
+// so onDisconnect never restarts advertising and the light stays invisible until it reboots.
+// Advertising that stays off this long with a connection slot free is restarted here.
+constexpr uint32_t ADVERTISING_OFF_MS = 3000;
+constexpr uint32_t ADVERTISING_CHECK_MS = 1000;
+
+void keepAdvertising() {
+  static uint32_t lastCheckAt = 0;
+  static uint32_t offSince = 0;
+  static bool off = false;
+  const uint32_t now = millis();
+  if (now - lastCheckAt < ADVERTISING_CHECK_MS) return;
+  lastCheckAt = now;
+
+  NimBLEServer* server = NimBLEDevice::getServer();
+  if (server == nullptr || !ble_hs_synced() || ble_gap_adv_active() ||
+      server->getConnectedCount() >= CONFIG_BT_NIMBLE_MAX_CONNECTIONS) {
+    off = false;
+    return;
+  }
+  if (!off) {
+    off = true;
+    offSince = now;
+    return;
+  }
+  if (now - offSince < ADVERTISING_OFF_MS) return;
+  const bool started = NimBLEDevice::startAdvertising();
+  logf("advertising restarted after=%lums ok=%d conns=%u\n", static_cast<unsigned long>(now - offSince), started,
+       static_cast<unsigned>(server->getConnectedCount()));
+  off = false;
+}
+
 }  // namespace
 
 void startBle() {
@@ -265,6 +299,7 @@ void serviceBle() {
     identifyPending = false;
     identify();
   }
+  keepAdvertising();
 }
 
 }  // namespace cheerlights
